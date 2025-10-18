@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row mb-3">
+  <div class="col-md-8">
+    <h1><i class="bi bi-envelope-open"></i> Message Preview</h1>
+  </div>
+  <div class="col-md-4 text-end">
+    <a href="{{ url_for('main.messages') }}" class="btn btn-secondary">
+      <i class="bi bi-arrow-left"></i> Back to Messages
+    </a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <!-- Message Content Card -->
+    <div class="card mb-3">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-chat-quote"></i> Message Content</h5>
+      </div>
+      <div class="card-body">
+        <div class="message-preview" style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #0d6efd;">
+          <pre style="white-space: pre-wrap; font-family: Arial, sans-serif; margin: 0;">{{ message.text }}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Provider Response (if available) -->
+    {% if message.provider_response %}
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-info-circle"></i> Provider Response</h5>
+      </div>
+      <div class="card-body">
+        <code>{{ message.provider_response }}</code>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="col-md-4">
+    <!-- Message Details Card -->
+    <div class="card mb-3">
+      <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0"><i class="bi bi-info-square"></i> Message Details</h5>
+      </div>
+      <div class="card-body">
+        <p><strong>Message ID:</strong> #{{ message.id }}</p>
+        <p><strong>Donor:</strong><br>
+          <a href="{{ url_for('main.donor_detail', id=message.donor.id) }}">
+            {{ message.donor.name }}
+          </a>
+        </p>
+        <p><strong>Phone:</strong> {{ message.donor.phone }}</p>
+        <hr>
+        <p><strong>Type:</strong><br>
+          {% if message.message_type == 'confirmation' %}
+          <span class="badge bg-success">Donation Confirmation</span>
+          {% else %}
+          <span class="badge bg-info">Pledge Reminder</span>
+          {% endif %}
+        </p>
+        <p><strong>Channel:</strong><br>
+          {% if message.channel == 'whatsapp' %}
+          <i class="bi bi-whatsapp text-success"></i> WhatsApp
+          {% else %}
+          <i class="bi bi-chat-text text-primary"></i> SMS
+          {% endif %}
+        </p>
+        <p><strong>Status:</strong><br>
+          {% if message.status == 'simulated' or message.status == 'sent' %}
+          <span class="badge bg-success">
+            <i class="bi bi-check-circle"></i> Sent
+          </span>
+          {% elif message.status == 'pending' %}
+          <span class="badge bg-warning">
+            <i class="bi bi-clock"></i> Pending
+          </span>
+          {% elif message.status == 'failed' %}
+          <span class="badge bg-danger">
+            <i class="bi bi-x-circle"></i> Failed
+          </span>
+          {% else %}
+          <span class="badge bg-secondary">{{ message.status }}</span>
+          {% endif %}
+        </p>
+        <hr>
+        <p><strong>Sent At:</strong><br>
+          {% if message.sent_at %}
+          {{ message.sent_at.strftime('%d %B %Y, %H:%M') }}
+          {% else %}
+          <span class="text-muted">Not sent yet</span>
+          {% endif %}
+        </p>
+      </div>
+    </div>
+
+    <!-- Actions Card -->
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-gear"></i> Actions</h5>
+      </div>
+      <div class="card-body">
+        <a href="{{ url_for('main.donor_messages', donor_id=message.donor.id) }}" class="btn btn-primary w-100 mb-2">
+          <i class="bi bi-envelope"></i> View All Donor Messages
+        </a>
+        <a href="{{ url_for('main.donor_detail', id=message.donor.id) }}" class="btn btn-secondary w-100">
+          <i class="bi bi-person"></i> View Donor Profile
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

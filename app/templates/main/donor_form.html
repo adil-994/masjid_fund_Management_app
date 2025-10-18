@@ -1,0 +1,122 @@
+{% extends "base.html" %} {% block title %}{{ title }}{% endblock %} {% block
+content %}
+<div class="row mb-3">
+  <div class="col-md-8">
+    <h1>
+      <i class="bi bi-{% if donor %}pencil{% else %}person-plus{% endif %}"></i>
+      {{ title }}
+    </h1>
+  </div>
+  <div class="col-md-4 text-end">
+    <a href="{{ url_for('main.donors') }}" class="btn btn-secondary">
+      <i class="bi bi-arrow-left"></i> Back to Donors
+    </a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <form method="POST">
+          {{ form.hidden_tag() }}
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              {{ form.name.label(class="form-label") }} {{
+              form.name(class="form-control" + (" is-invalid" if
+              form.name.errors else "")) }} {% if form.name.errors %}
+              <div class="invalid-feedback">
+                {% for error in form.name.errors %}{{ error }}{% endfor %}
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="col-md-6 mb-3">
+              {{ form.phone.label(class="form-label") }} {{
+              form.phone(class="form-control" + (" is-invalid" if
+              form.phone.errors else "")) }} {% if form.phone.errors %}
+              <div class="invalid-feedback">
+                {% for error in form.phone.errors %}{{ error }}{% endfor %}
+              </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              {{ form.monthly_pledge.label(class="form-label") }} {{
+              form.monthly_pledge(class="form-control" + (" is-invalid" if
+              form.monthly_pledge.errors else "")) }} {% if
+              form.monthly_pledge.errors %}
+              <div class="invalid-feedback">
+                {% for error in form.monthly_pledge.errors %}{{ error }}{%
+                endfor %}
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="col-md-6 mb-3">
+              {{ form.pledge_day_of_month.label(class="form-label") }} {{
+              form.pledge_day_of_month(class="form-control" + (" is-invalid" if
+              form.pledge_day_of_month.errors else "")) }} {% if
+              form.pledge_day_of_month.errors %}
+              <div class="invalid-feedback">
+                {% for error in form.pledge_day_of_month.errors %}{{ error }}{%
+                endfor %}
+              </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              {{ form.preferred_channel.label(class="form-label") }} {{
+              form.preferred_channel(class="form-select" + (" is-invalid" if
+              form.preferred_channel.errors else "")) }} {% if
+              form.preferred_channel.errors %}
+              <div class="invalid-feedback">
+                {% for error in form.preferred_channel.errors %}{{ error }}{%
+                endfor %}
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="col-md-6 mb-3">
+              {{ form.start_date.label(class="form-label") }} {{
+              form.start_date(class="form-control" + (" is-invalid" if
+              form.start_date.errors else "")) }} {% if form.start_date.errors
+              %}
+              <div class="invalid-feedback">
+                {% for error in form.start_date.errors %}{{ error }}{% endfor %}
+              </div>
+              {% endif %}
+            </div>
+          </div>
+
+          {% if donor %}
+          <div class="mb-3">
+            <div class="form-check">
+              {{ form.is_active(class="form-check-input") }} {{
+              form.is_active.label(class="form-check-label") }}
+            </div>
+          </div>
+          {% endif %}
+
+          <div class="mb-3">
+            {{ form.notes.label(class="form-label") }} {{
+            form.notes(class="form-control", rows="3") }}
+          </div>
+
+          <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <a href="{{ url_for('main.donors') }}" class="btn btn-secondary"
+              >Cancel</a
+            >
+            {{ form.submit(class="btn btn-primary") }}
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends "base.html" %} {% block title %}{{ title }}{% endblock %} {% block
+content %}
+<div class="row">
+  <div class="col-12">
+    <h1 class="mb-4"><i class="bi bi-speedometer2"></i> Dashboard</h1>
+  </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+  <div class="col-md-3">
+    <div class="card text-white bg-primary">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-people"></i> Active Donors</h5>
+        <h2 class="mb-0">{{ total_donors }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card text-white bg-success">
+      <div class="card-body">
+        <h5 class="card-title">
+          <i class="bi bi-cash-coin"></i> Total Donations
+        </h5>
+        <h2 class="mb-0">PKR {{ "{:,.2f}".format(total_donations) }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card text-white bg-danger">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-receipt"></i> Total Expenses</h5>
+        <h2 class="mb-0">PKR {{ "{:,.2f}".format(total_expenses) }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card text-white bg-info">
+      <div class="card-body">
+        <h5 class="card-title">
+          <i class="bi bi-wallet2"></i> Current Balance
+        </h5>
+        <h2 class="mb-0">PKR {{ "{:,.2f}".format(balance) }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row">
+  <!-- Recent Donations -->
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0"><i class="bi bi-cash-coin"></i> Recent Donations</h5>
+      </div>
+      <div class="card-body">
+        {% if recent_donations %}
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Donor</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for donation in recent_donations %}
+              <tr>
+                <td>{{ donation.date_received.strftime('%Y-%m-%d') }}</td>
+                <td>{{ donation.donor.name }}</td>
+                <td>PKR {{ "{:,.2f}".format(donation.amount) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <a
+          href="{{ url_for('main.donations') }}"
+          class="btn btn-sm btn-outline-success"
+          >View All</a
+        >
+        {% else %}
+        <p class="text-muted">No donations recorded yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Expenses -->
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header bg-danger text-white">
+        <h5 class="mb-0"><i class="bi bi-receipt"></i> Recent Expenses</h5>
+      </div>
+      <div class="card-body">
+        {% if recent_expenses %}
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for expense in recent_expenses %}
+              <tr>
+                <td>{{ expense.date.strftime('%Y-%m-%d') }}</td>
+                <td>{{ expense.category }}</td>
+                <td>PKR {{ "{:,.2f}".format(expense.amount) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <a
+          href="{{ url_for('main.expenses') }}"
+          class="btn btn-sm btn-outline-danger"
+          >View All</a
+        >
+        {% else %}
+        <p class="text-muted">No expenses recorded yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-4">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-lightning"></i> Quick Actions</h5>
+      </div>
+      <div class="card-body">
+        <a href="{{ url_for('main.add_donor') }}" class="btn btn-primary">
+          <i class="bi bi-person-plus"></i> Add Donor
+        </a>
+        <a href="{{ url_for('main.add_donation') }}" class="btn btn-success">
+          <i class="bi bi-cash-coin"></i> Record Donation
+        </a>
+        <a href="{{ url_for('main.add_expense') }}" class="btn btn-danger">
+          <i class="bi bi-receipt"></i> Record Expense
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

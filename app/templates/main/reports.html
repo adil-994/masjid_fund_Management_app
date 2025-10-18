@@ -1,0 +1,86 @@
+{% extends "base.html" %} {% block title %}{{ title }}{% endblock %} {% block
+content %}
+<div class="row mb-3">
+  <div class="col-12">
+    <h1><i class="bi bi-graph-up"></i> Financial Reports</h1>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Current Month Summary</h5>
+      </div>
+      <div class="card-body">
+        <div class="row text-center">
+          <div class="col-6 mb-3">
+            <h4 class="text-success">
+              PKR {{ "{:,.2f}".format(monthly_donations) }}
+            </h4>
+            <p class="text-muted">Donations</p>
+          </div>
+          <div class="col-6 mb-3">
+            <h4 class="text-danger">
+              PKR {{ "{:,.2f}".format(monthly_expenses) }}
+            </h4>
+            <p class="text-muted">Expenses</p>
+          </div>
+        </div>
+        <hr />
+        <div class="text-center">
+          <h4
+            class="{% if monthly_donations - monthly_expenses >= 0 %}text-success{% else %}text-danger{% endif %}"
+          >
+            PKR {{ "{:,.2f}".format(monthly_donations - monthly_expenses) }}
+          </h4>
+          <p class="text-muted">Net Balance</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header bg-info text-white">
+        <h5 class="mb-0">Quick Stats</h5>
+      </div>
+      <div class="card-body">
+        <p class="mb-2">
+          <i class="bi bi-calendar"></i>
+          <strong>Report Period:</strong> Current Month
+        </p>
+        <p class="mb-2">
+          <i class="bi bi-info-circle"></i>
+          This report shows financial activity for the current calendar month.
+        </p>
+        <p class="mb-0">
+          <small class="text-muted">
+            For detailed reports, please contact the administrator.
+          </small>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">More Reports Coming Soon</h5>
+      </div>
+      <div class="card-body">
+        <p>Additional reporting features will include:</p>
+        <ul>
+          <li>Yearly financial summaries</li>
+          <li>Donor contribution reports</li>
+          <li>Expense breakdowns by category</li>
+          <li>Custom date range reports</li>
+          <li>Export to PDF/Excel</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

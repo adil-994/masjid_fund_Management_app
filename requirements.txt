@@ -1,0 +1,10 @@
+Flask==2.2.2
+Flask-SQLAlchemy==2.5.1
+Flask-Migrate==3.1.0
+python-dotenv==0.21.0
+# psycopg2-binary==2.9.3 # For PostgreSQL
+Flask-Login==0.6.2
+Werkzeug==2.2.2 # For password hashing
+Flask-WTF==1.1.1
+WTForms==3.0.1
+email-validator==2.0.0 # For email validation in forms

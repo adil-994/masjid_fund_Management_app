@@ -1,0 +1,100 @@
+{% extends "base.html" %} {% block title %}{{ title }}{% endblock %} {% block
+content %}
+<div class="row mb-3">
+  <div class="col-md-8">
+    <h1>
+      <i
+        class="bi bi-{% if donation %}pencil{% else %}plus-circle{% endif %}"
+      ></i>
+      {{ title }}
+    </h1>
+  </div>
+  <div class="col-md-4 text-end">
+    <a href="{{ url_for('main.donations') }}" class="btn btn-secondary">
+      <i class="bi bi-arrow-left"></i> Back to Donations
+    </a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <form method="POST">
+          {{ form.hidden_tag() }}
+
+          <div class="mb-3">
+            {{ form.donor_id.label(class="form-label") }} {{
+            form.donor_id(class="form-select" + (" is-invalid" if
+            form.donor_id.errors else "")) }} {% if form.donor_id.errors %}
+            <div class="invalid-feedback">
+              {% for error in form.donor_id.errors %}{{ error }}{% endfor %}
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              {{ form.amount.label(class="form-label") }} {{
+              form.amount(class="form-control" + (" is-invalid" if
+              form.amount.errors else "")) }} {% if form.amount.errors %}
+              <div class="invalid-feedback">
+                {% for error in form.amount.errors %}{{ error }}{% endfor %}
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="col-md-6 mb-3">
+              {{ form.date_received.label(class="form-label") }} {{
+              form.date_received(class="form-control" + (" is-invalid" if
+              form.date_received.errors else "")) }} {% if
+              form.date_received.errors %}
+              <div class="invalid-feedback">
+                {% for error in form.date_received.errors %}{{ error }}{% endfor
+                %}
+              </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              {{ form.method.label(class="form-label") }} {{
+              form.method(class="form-select" + (" is-invalid" if
+              form.method.errors else "")) }} {% if form.method.errors %}
+              <div class="invalid-feedback">
+                {% for error in form.method.errors %}{{ error }}{% endfor %}
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="col-md-6 mb-3">
+              {{ form.receipt_number.label(class="form-label") }} {{
+              form.receipt_number(class="form-control" + (" is-invalid" if
+              form.receipt_number.errors else "")) }} {% if
+              form.receipt_number.errors %}
+              <div class="invalid-feedback">
+                {% for error in form.receipt_number.errors %}{{ error }}{%
+                endfor %}
+              </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="mb-3">
+            {{ form.notes.label(class="form-label") }} {{
+            form.notes(class="form-control", rows="3") }}
+          </div>
+
+          <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <a href="{{ url_for('main.donations') }}" class="btn btn-secondary"
+              >Cancel</a
+            >
+            {{ form.submit(class="btn btn-success") }}
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
